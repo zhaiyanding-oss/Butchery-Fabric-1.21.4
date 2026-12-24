@@ -1,0 +1,69 @@
+{
+  "type": "minecraft:block",
+  "random_sequence": "butchery:blocks/pufferfish",
+  "pools": [
+    {
+      "rolls": 1.0,
+      "conditions": [
+        {
+          "condition": "minecraft:inverted",
+          "term": {
+            "condition": "minecraft:any_of",
+            "terms": [
+              {
+                "properties": {
+                  "blockstate": "1"
+                },
+                "condition": "minecraft:block_state_property",
+                "block": "butchery:pufferfish"
+              },
+              {
+                "properties": {
+                  "blockstate": "3"
+                },
+                "condition": "minecraft:block_state_property",
+                "block": "butchery:pufferfish"
+              }
+            ]
+          }
+        }
+      ],
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "butchery:pufferfish"
+        }
+      ]
+    },
+    {
+      "rolls": 1,
+      "entries": [
+        {
+          "type": "minecraft:item",
+          "name": "butchery:raw_pufferfish"
+        }
+      ],
+      "conditions": [
+        {
+          "condition": "minecraft:any_of",
+          "terms": [
+            {
+              "properties": {
+                "blockstate": "1"
+              },
+              "condition": "minecraft:block_state_property",
+              "block": "butchery:pufferfish"
+            },
+            {
+              "properties": {
+                "blockstate": "3"
+              },
+              "condition": "minecraft:block_state_property",
+              "block": "butchery:pufferfish"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

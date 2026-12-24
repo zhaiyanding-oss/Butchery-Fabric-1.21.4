@@ -1,0 +1,37 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butchery:drained_creamy_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:brown_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_white_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:gray_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:white_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_brown_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_gray_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:creamy_llama_carcass",
+      "required": false
+    }
+  ]
+}

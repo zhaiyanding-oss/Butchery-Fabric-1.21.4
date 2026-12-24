@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butchery:raw_rump_steak",
+      "required": false
+    },
+    {
+      "id": "butchery:raw_chuck_steak",
+      "required": false
+    },
+    {
+      "id": "butchery:raw_sirloin_steak",
+      "required": false
+    },
+    "minecraft:beef",
+    {
+      "id": "butchery:raw_ribeye_steak",
+      "required": false
+    },
+    {
+      "id": "butchery:raw_tbone_steak",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    "minecraft:bone",
+    "butchery:bird_foot",
+    {
+      "required": false,
+      "id": "butchery:magic_wishbone"
+    },
+    "butchery:wishbone",
+    "butchery:broken_wishbone"
+  ]
+}

@@ -1,0 +1,154 @@
+{
+  "variants": {
+    "facing=north,blockstate=0": {
+      "model": "butchery:block/wooden_spit_rotisserie"
+    },
+    "facing=east,blockstate=0": {
+      "model": "butchery:block/wooden_spit_rotisserie",
+      "y": 90
+    },
+    "facing=south,blockstate=0": {
+      "model": "butchery:block/wooden_spit_rotisserie",
+      "y": 180
+    },
+    "facing=west,blockstate=0": {
+      "model": "butchery:block/wooden_spit_rotisserie",
+      "y": 270
+    },
+    "facing=north,blockstate=1,meat=pig": {
+      "model": "butchery:block/spitroastblockstates_blockstate_0"
+    },
+    "facing=east,blockstate=1,meat=pig": {
+      "model": "butchery:block/spitroastblockstates_blockstate_0",
+      "y": 90
+    },
+    "facing=south,blockstate=1,meat=pig": {
+      "model": "butchery:block/spitroastblockstates_blockstate_0",
+      "y": 180
+    },
+    "facing=west,blockstate=1,meat=pig": {
+      "model": "butchery:block/spitroastblockstates_blockstate_0",
+      "y": 270
+    },
+    "facing=north,blockstate=2,meat=pig": {
+      "model": "butchery:block/spitroastblockstates_blockstate_1"
+    },
+    "facing=east,blockstate=2,meat=pig": {
+      "model": "butchery:block/spitroastblockstates_blockstate_1",
+      "y": 90
+    },
+    "facing=south,blockstate=2,meat=pig": {
+      "model": "butchery:block/spitroastblockstates_blockstate_1",
+      "y": 180
+    },
+    "facing=west,blockstate=2,meat=pig": {
+      "model": "butchery:block/spitroastblockstates_blockstate_1",
+      "y": 270
+    },
+    "facing=north,blockstate=3,meat=pig": {
+      "model": "butchery:block/spitroastblockstates_blockstate_2"
+    },
+    "facing=east,blockstate=3,meat=pig": {
+      "model": "butchery:block/spitroastblockstates_blockstate_2",
+      "y": 90
+    },
+    "facing=south,blockstate=3,meat=pig": {
+      "model": "butchery:block/spitroastblockstates_blockstate_2",
+      "y": 180
+    },
+    "facing=west,blockstate=3,meat=pig": {
+      "model": "butchery:block/spitroastblockstates_blockstate_2",
+      "y": 270
+    },
+    "facing=north,blockstate=1,meat=cow": {
+      "model": "butchery:block/rotisserie_cow"
+    },
+    "facing=east,blockstate=1,meat=cow": {
+      "model": "butchery:block/rotisserie_cow",
+      "y": 90
+    },
+    "facing=south,blockstate=1,meat=cow": {
+      "model": "butchery:block/rotisserie_cow",
+      "y": 180
+    },
+    "facing=west,blockstate=1,meat=cow": {
+      "model": "butchery:block/rotisserie_cow",
+      "y": 270
+    },
+    "facing=north,blockstate=2,meat=cow": {
+      "model": "butchery:block/rotisserie_cow"
+    },
+    "facing=east,blockstate=2,meat=cow": {
+      "model": "butchery:block/rotisserie_cow",
+      "y": 90
+    },
+    "facing=south,blockstate=2,meat=cow": {
+      "model": "butchery:block/rotisserie_cow",
+      "y": 180
+    },
+    "facing=west,blockstate=2,meat=cow": {
+      "model": "butchery:block/rotisserie_cow",
+      "y": 270
+    },
+    "facing=north,blockstate=3,meat=cow": {
+      "model": "butchery:block/rotisserie_cow"
+    },
+    "facing=east,blockstate=3,meat=cow": {
+      "model": "butchery:block/rotisserie_cow",
+      "y": 90
+    },
+    "facing=south,blockstate=3,meat=cow": {
+      "model": "butchery:block/rotisserie_cow",
+      "y": 180
+    },
+    "facing=west,blockstate=3,meat=cow": {
+      "model": "butchery:block/rotisserie_cow",
+      "y": 270
+    },
+    "facing=north,blockstate=1,meat=sheep": {
+      "model": "butchery:block/rotisserie_sheep"
+    },
+    "facing=east,blockstate=1,meat=sheep": {
+      "model": "butchery:block/rotisserie_sheep",
+      "y": 90
+    },
+    "facing=south,blockstate=1,meat=sheep": {
+      "model": "butchery:block/rotisserie_sheep",
+      "y": 180
+    },
+    "facing=west,blockstate=1,meat=sheep": {
+      "model": "butchery:block/rotisserie_sheep",
+      "y": 270
+    },
+    "facing=north,blockstate=2,meat=sheep": {
+      "model": "butchery:block/rotisserie_sheep"
+    },
+    "facing=east,blockstate=2,meat=sheep": {
+      "model": "butchery:block/rotisserie_sheep",
+      "y": 90
+    },
+    "facing=south,blockstate=2,meat=sheep": {
+      "model": "butchery:block/rotisserie_sheep",
+      "y": 180
+    },
+    "facing=west,blockstate=2,meat=sheep": {
+      "model": "butchery:block/rotisserie_sheep",
+      "y": 270
+    },
+    "facing=north,blockstate=3,meat=sheep": {
+      "model": "butchery:block/rotisserie_sheep"
+    },
+    "facing=east,blockstate=3,meat=sheep": {
+      "model": "butchery:block/rotisserie_sheep",
+      "y": 90
+    },
+    "facing=south,blockstate=3,meat=sheep": {
+      "model": "butchery:block/rotisserie_sheep",
+      "y": 180
+    },
+    "facing=west,blockstate=3,meat=sheep": {
+      "model": "butchery:block/rotisserie_sheep",
+      "y": 270
+    }
+  }
+}

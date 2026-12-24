@@ -1,0 +1,21 @@
+{
+  "schemaVersion": 1,
+  "id": "butchery",
+  "version": "${version}",
+  "name": "Butchery 4.9 Fabric Development Build",
+  "authors": ["Jmods"],
+  "license": "All Rights Reserved",
+  "environment": "*",
+  "entrypoints": {
+    "main": ["net.mcreator.butchery.ButcheryFabric"],
+    "client": ["net.mcreator.butchery.client.particle.ButcheryFabricClient"]
+  },
+  "mixins": ["butchery.mixins.json"],
+  "depends": {
+    "fabricloader": ">=0.19.3",
+    "minecraft": "1.21.4",
+    "fabric-api": "*",
+    "java": ">=21"
+  }
+}
+

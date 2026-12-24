@@ -1,0 +1,22 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "farmersdelight"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:baked_potato",
+    "#butchery:cooked_beef",
+    "minecraft:bowl",
+    "#c:crops/onion",
+    "farmersdelight:cooked_rice"
+  ],
+  "result": {
+    "id": "farmersdelight:steak_and_potatoes"
+  }
+}

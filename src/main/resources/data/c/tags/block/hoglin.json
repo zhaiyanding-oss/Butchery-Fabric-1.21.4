@@ -1,0 +1,21 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butchery:drained_hoglin_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:hoglin_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_zoglin_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:zoglin_carcass",
+      "required": false
+    }
+  ]
+}

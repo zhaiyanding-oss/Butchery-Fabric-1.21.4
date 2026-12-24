@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butchery:mule_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_mule_carcass",
+      "required": false
+    }
+  ]
+}

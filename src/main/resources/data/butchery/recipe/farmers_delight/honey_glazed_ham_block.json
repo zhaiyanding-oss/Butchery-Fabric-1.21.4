@@ -1,0 +1,26 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "farmersdelight"
+      ]
+    }
+  ],
+  "type": "minecraft:crafting_shapeless",
+  "category": "misc",
+  "ingredients": [
+    "minecraft:sweet_berries",
+    "minecraft:honey_bottle",
+    "minecraft:sweet_berries",
+    "minecraft:sweet_berries",
+    "butchery:cooked_ham",
+    "minecraft:sweet_berries",
+    "farmersdelight:cooked_rice",
+    "minecraft:bowl",
+    "farmersdelight:cooked_rice"
+  ],
+  "result": {
+    "id": "farmersdelight:honey_glazed_ham_block"
+  }
+}

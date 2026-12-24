@@ -1,0 +1,23 @@
+{
+  "fabric:load_conditions": [
+    {
+      "condition": "fabric:all_mods_loaded",
+      "values": [
+        "farmersdelight"
+      ]
+    }
+  ],
+  "type": "farmersdelight:cutting",
+  "ingredients": [
+    "#butchery:raw_salmon"
+  ],
+  "result": [
+    {
+      "item": {
+        "id": "farmersdelight:salmon_slice",
+        "count": 2
+      }
+    }
+  ],
+  "tool": "#c:tools/knife"
+}

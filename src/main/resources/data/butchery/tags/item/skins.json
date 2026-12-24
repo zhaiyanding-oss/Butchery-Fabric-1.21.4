@@ -1,0 +1,113 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butchery:polar_bear_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:bat_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:black_horse_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:goat_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:chestnut_horse_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:sheep_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:creamy_horse_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:pig_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:dolphin_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:donkey_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:dark_brown_horse_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:red_mooshroom_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:mule_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:white_llama_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:brown_horse_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:cow_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:hoglin_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:brown_mooshroom_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:panda_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:creeper_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:gray_horse_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:ocelot_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:creamy_llama_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:brown_llama_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:white_horse_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:gray_llama_skin",
+      "required": false
+    },
+    {
+      "id": "butchery:camel_skin",
+      "required": false
+    }
+  ]
+}

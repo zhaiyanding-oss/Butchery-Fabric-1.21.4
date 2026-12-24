@@ -1,0 +1,266 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "required": false,
+      "id": "butchery:raw_donkey_steak"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_sausage"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_lamb_loin"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_gray_frog_leg"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_cat_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_sirloin_steak"
+    },
+    "minecraft:beef",
+    {
+      "required": false,
+      "id": "butchery:raw_dragon_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_lamb_sirloin"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_silverfish_chunks"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_villager_steak"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_pork_loin"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_chicken_wing"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_cave_spider_leg"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_pork_leg"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_rump_steak"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_beef_mince"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_shulker_meat"
+    },
+    "minecraft:chicken",
+    {
+      "required": false,
+      "id": "butchery:raw_salmon"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_cod_fillet"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_warden_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_creeper_leg"
+    },
+    "minecraft:rabbit",
+    {
+      "required": false,
+      "id": "butchery:raw_gold_axolotl_fillet"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_green_frog_leg"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_lamb_shoulder"
+    },
+    "minecraft:mutton",
+    {
+      "required": false,
+      "id": "butchery:raw_fox_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_ribeye_steak"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_ham"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_pork_belly"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_spider_leg"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_chicken_leg"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_polar_bear_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_ocelot_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_evoker_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_turtle_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_elder_guardian_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_blood_sausage"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_leg_of_lamb"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_pink_axolotl_fillet"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_orange_frog_leg"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_cyan_axolotl_fillet"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_endermite_chunks"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_lamb_rib"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_panda_steak"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_brown_axolotl_fillet"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_guardian_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_bat_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_dolphin_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_chuck_steak"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_lamb_mince"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_creeper_steak"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_wolf_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_pillager_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_strider_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_hoglin_chunk"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_tbone_steak"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_llama_steak"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_witch_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_pork_shoulder"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_camel_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_pufferfish"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_mule_steak"
+    },
+    "minecraft:porkchop",
+    {
+      "required": false,
+      "id": "butchery:raw_vindicator_meat"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_blue_axolotl_fillet"
+    },
+    {
+      "required": false,
+      "id": "butchery:raw_enderman_steak"
+    }
+  ]
+}

@@ -1,0 +1,26 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butchery:raw_ham",
+      "required": false
+    },
+    {
+      "id": "butchery:raw_pork_belly",
+      "required": false
+    },
+    "minecraft:porkchop",
+    {
+      "id": "butchery:raw_pork_loin",
+      "required": false
+    },
+    {
+      "id": "butchery:raw_pork_shoulder",
+      "required": false
+    },
+    {
+      "id": "butchery:raw_pork_leg",
+      "required": false
+    }
+  ]
+}

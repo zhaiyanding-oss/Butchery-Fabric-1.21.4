@@ -1,0 +1,26 @@
+{
+  "display": {
+    "icon": {
+      "id": "butchery:wooden_spit_rotisserie"
+    },
+    "title": {
+      "translate": "advancements.rotisserie_rookie.title"
+    },
+    "description": {
+      "translate": "advancements.rotisserie_rookie.descr"
+    },
+    "frame": "task",
+    "show_toast": true,
+    "announce_to_chat": true,
+    "hidden": false
+  },
+  "criteria": {
+    "rotisserie_rookie_0": {
+      "conditions": {
+        "recipe_id": "butchery:spitroastrecipe"
+      },
+      "trigger": "minecraft:recipe_crafted"
+    }
+  },
+  "parent": "butchery:butcher"
+}
