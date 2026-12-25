@@ -3,6 +3,7 @@
   "id": "butchery",
   "version": "${version}",
   "name": "Butchery 4.9 Fabric",
+  "authors": ["Jmods"],
   "license": "All Rights Reserved",
   "environment": "*",
   "entrypoints": {
