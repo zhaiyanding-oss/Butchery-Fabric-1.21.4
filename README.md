@@ -35,7 +35,7 @@
 
 ## 移植中处理的三个问题
 
-**掉落判定和实际生成相隔几十个游戏刻，怎样避免丢失状态？** [末影龙 Mixin](src/main/java/net/mcreator/butchery/mixin/EnderDragonCarcassMixin.java) 在致命一击时记录判定结果，随实体保存这个标记，在死亡动画结束前放置胴体并清除标记。
+**怎样把末影龙的掉落判定保留到死亡动画结束？** [末影龙 Mixin](src/main/java/net/mcreator/butchery/mixin/EnderDragonCarcassMixin.java) 在致命一击时记录判定结果，随实体保存这个标记，在死亡动画结束前放置胴体并清除标记。
 
 **玩家怎样知道下一步该用什么工具？** [工具提示](src/client/java/net/mcreator/butchery/client/particle/ButcheryHintOverlay.java) 会读取准星指向的方块状态。[大型生物渲染器](src/client/java/net/mcreator/butchery/client/renderer/block/LargeCarcassRenderer.java) 根据分割阶段切换模型姿态和动画。
 
