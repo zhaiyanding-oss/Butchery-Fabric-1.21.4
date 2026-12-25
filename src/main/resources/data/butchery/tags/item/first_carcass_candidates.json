@@ -1,0 +1,401 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butchery:all_black_cat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:bat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:bee_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:black_cat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:blue_axolotl_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:british_shorthair_cat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:brown_axolotl_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:brown_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:brown_mooshroom_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:calico_cat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:camel_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:cat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:cave_spider_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:chicken_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:cod_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:cow_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:creamy_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:creeper_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:cyan_axolotl_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:dolphin_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:donkey_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drowned_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:elder_guardian_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:ender_dragon_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:enderman_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:endermite_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:evoker_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:fox_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:glow_squid_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:goat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:gold_axolotl_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:gray_frog_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:gray_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:green_frog_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:guardian_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:hanging_drained_enderman_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:hanging_enderman_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:hoglin_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:husk_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:iron_golem",
+      "required": false
+    },
+    {
+      "id": "butchery:jellie_cat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:magma_cube_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:medium_magma_cube_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:medium_slime_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:mule_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:ocelot_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:orange_frog_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:panda_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:persian_cat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:phantom_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:pig_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:piglin_brute_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:piglin_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:pillager_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:pink_axolotl_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:playercorpse",
+      "required": false
+    },
+    {
+      "id": "butchery:polar_bear_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:rabbit_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:ragdoll_cat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:ravager_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:red_cat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:red_mooshroom_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:regular_black_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:regular_brown_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:regular_chestnut_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:regular_creamy_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:regular_dark_brown_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:regular_gray_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:regular_white_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:salmon_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:sheep_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:shulker_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:siamese_cat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:silverfish_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:skeleton_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:skeleton_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:small_slime_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:sniffer_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:snow_fox_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:spider_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:squid_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:stray_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:strider_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:tabby_cat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:turtle_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:villager_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:vindicator_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:warden_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:white_cat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:white_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:witch_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:wither_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:wither_skeleton_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:wolf_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:zoglin_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:zombie_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:zombie_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:zombie_villager_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:zombified_piglin_corpse",
+      "required": false
+    }
+  ]
+}

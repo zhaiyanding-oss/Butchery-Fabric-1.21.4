@@ -1,5 +1,6 @@
 package net.mcreator.butchery.block.entity;
 
+import net.mcreator.butchery.config.ButcheryConfig;
 import net.minecraft.world.level.block.state.BlockState;
 import net.minecraft.world.level.block.entity.RandomizableContainerBlockEntity;
 import net.minecraft.world.item.ItemStack;
@@ -131,13 +132,14 @@ public class BloodpuddleBlockEntity extends RandomizableContainerBlockEntity imp
     private long nextSpread;
 
     public void startSpreading(net.minecraft.server.level.ServerLevel level, BlockPos pos) {
+        if (!ButcheryConfig.enabled("blood_spread", true)) return;
         nextSpread = level.getGameTime() + 4;
         setChanged();
         level.scheduleTick(pos, getBlockState().getBlock(), 4);
     }
 
     public void spread(net.minecraft.server.level.ServerLevel level, BlockPos pos, BlockState state) {
-        if (nextSpread == 0 || spreadStep >= OFFSETS.length) return;
+        if (!ButcheryConfig.enabled("blood_spread", true) || nextSpread == 0 || spreadStep >= OFFSETS.length) return;
         if (level.getGameTime() < nextSpread) {
             level.scheduleTick(pos, state.getBlock(), (int) (nextSpread - level.getGameTime()));
             return;

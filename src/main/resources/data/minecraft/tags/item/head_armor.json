@@ -1,0 +1,9 @@
+{
+  "values": [
+    "butchery:evoker_robes_helmet",
+    "butchery:pillager_armor_helmet",
+    "butchery:vindicatorarmor_helmet",
+    "butchery:witches_clothes_helmet"
+  ],
+  "replace": false
+}

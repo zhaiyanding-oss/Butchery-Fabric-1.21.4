@@ -1,5 +1,8 @@
 package net.mcreator.butchery.init;
 
+import net.mcreator.butchery.item.RemnantFoodItem;
+import net.minecraft.world.effect.MobEffectInstance;
+import net.minecraft.world.effect.MobEffects;
 import java.util.function.Function;
 
 import net.mcreator.butchery.ButcheryFabric;
@@ -7,6 +10,9 @@ import net.minecraft.core.registries.Registries;
 import net.minecraft.resources.ResourceKey;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.item.Item;
+import net.minecraft.world.item.ArmorItem;
+import net.minecraft.world.item.equipment.ArmorType;
+import net.mcreator.butchery.item.DisguiseArmorItem;
 import net.minecraft.world.item.Items;
 import net.mcreator.butchery.item.AllblackcatfurItem;
 import net.mcreator.butchery.item.AnimalfatItem;
@@ -516,6 +522,7 @@ public final class ButcheryModItems {
     public static final Item DIAMOND_HACKSAW = register("diamond_hacksaw", DiamondhacksawItem::new);
     public static final Item NETHERITE_HACKSAW = register("netherite_hacksaw", NetheritehacksawItem::new);
     public static final Item WISHBONE = register("wishbone", WishboneItem::new);
+    public static final Item MAGIC_WISHBONE = register("magic_wishbone", props -> new WishboneItem(props, true));
     public static final Item BROKEN_WISHBONE = register("broken_wishbone", BrokenwishboneItem::new);
     public static final Item ZOGLIN_SKIN = register("zoglin_skin", ZoglinskinItem::new);
     public static final Item WOLF_PELT = register("wolf_pelt", WolfpeltItem::new);
@@ -552,8 +559,90 @@ public final class ButcheryModItems {
     public static final Item COOKED_RAVAGER_MEAT = register("cooked_ravager_meat", CookedravagermeatItem::new);
     public static final Item BIRD_FOOT = register("bird_foot", BirdfootItem::new);
 
+    public static final Item EVOKER_ROBES_HELMET = register("evoker_robes_helmet", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.EVOKER_ROBES, ArmorType.HELMET, props));
+    public static final Item EVOKER_ROBES_CHESTPLATE = register("evoker_robes_chestplate", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.EVOKER_ROBES, ArmorType.CHESTPLATE, props));
+    public static final Item EVOKER_ROBES_LEGGINGS = register("evoker_robes_leggings", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.EVOKER_ROBES, ArmorType.LEGGINGS, props));
+    public static final Item EVOKER_ROBES_BOOTS = register("evoker_robes_boots", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.EVOKER_ROBES, ArmorType.BOOTS, props));
+    public static final Item PILLAGER_ARMOR_HELMET = register("pillager_armor_helmet", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.PILLAGER_ARMOR, ArmorType.HELMET, props));
+    public static final Item PILLAGER_ARMOR_CHESTPLATE = register("pillager_armor_chestplate", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.PILLAGER_ARMOR, ArmorType.CHESTPLATE, props));
+    public static final Item PILLAGER_ARMOR_LEGGINGS = register("pillager_armor_leggings", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.PILLAGER_ARMOR, ArmorType.LEGGINGS, props));
+    public static final Item PILLAGER_ARMOR_BOOTS = register("pillager_armor_boots", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.PILLAGER_ARMOR, ArmorType.BOOTS, props));
+    public static final Item VINDICATORARMOR_HELMET = register("vindicatorarmor_helmet", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.VINDICATORARMOR, ArmorType.HELMET, props));
+    public static final Item VINDICATORARMOR_CHESTPLATE = register("vindicatorarmor_chestplate", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.VINDICATORARMOR, ArmorType.CHESTPLATE, props));
+    public static final Item VINDICATORARMOR_LEGGINGS = register("vindicatorarmor_leggings", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.VINDICATORARMOR, ArmorType.LEGGINGS, props));
+    public static final Item VINDICATORARMOR_BOOTS = register("vindicatorarmor_boots", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.VINDICATORARMOR, ArmorType.BOOTS, props));
+    public static final Item PIGLIN_BRUTE_ARMOR_CHESTPLATE = register("piglin_brute_armor_chestplate", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.PIGLIN_BRUTE_ARMOR, ArmorType.CHESTPLATE, props));
+
+    public static final Item RAW_WITCH_MEAT = register("raw_witch_meat", props -> chunks(props, 6));
+    public static final Item COOKED_WITCH_MEAT = register("cooked_witch_meat", props -> chunks(props, 13));
+    public static final Item WITCHES_CLOTHES_HELMET = register("witches_clothes_helmet", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.WITCHES_CLOTHES, ArmorType.HELMET, props));
+    public static final Item WITCHES_CLOTHES_CHESTPLATE = register("witches_clothes_chestplate", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.WITCHES_CLOTHES, ArmorType.CHESTPLATE, props));
+    public static final Item STRAY_NECKLACE_CHESTPLATE = register("stray_necklace_chestplate", props ->
+        new DisguiseArmorItem(DisguiseArmorItem.STRAY_NECKLACE, ArmorType.CHESTPLATE, props));
+
     private ButcheryModItems() {
     }
+
+    public static final Item SLIME_CHUNKS = register("slime_chunks", props -> chunks(props, 7));
+    public static final Item MAGMA_CHUNKS = register("magma_chunks", props ->
+        new RemnantFoodItem(props, 8, 0.3F, false, eater -> eater.igniteForSeconds(1)));
+    public static final Item POISON_SAC = register("poison_sac", props ->
+        new RemnantFoodItem(props, 3, 0.3F, false, eater -> eater.addEffect(new MobEffectInstance(MobEffects.POISON, 300, 1, false, false))));
+    public static final Item RAW_WARDEN_MEAT = register("raw_warden_meat", props ->
+        new RemnantFoodItem(props, 10, 0.3F, false, RemnantFoodItem::blindness));
+    public static final Item COOKED_WARDEN_MEAT = register("cooked_warden_meat", props ->
+        new RemnantFoodItem(props, 19, 0.35F, false, RemnantFoodItem::blindness));
+    public static final Item WITHERED_HEART = register("withered_heart", props ->
+        new RemnantFoodItem(props, 18, 0.3F, true, ButcheryRemnantEffects::eatHeart));
+
+    public static final Item DRAGON_SCALE_ARMOR_HELMET = register("dragon_scale_armor_helmet", props ->
+        new ArmorItem(ButcheryRemnantArmor.DRAGON, ArmorType.HELMET, props.fireResistant()));
+    public static final Item DRAGON_SCALE_ARMOR_CHESTPLATE = register("dragon_scale_armor_chestplate", props ->
+        new ArmorItem(ButcheryRemnantArmor.DRAGON, ArmorType.CHESTPLATE, props.fireResistant()));
+    public static final Item DRAGON_SCALE_ARMOR_LEGGINGS = register("dragon_scale_armor_leggings", props ->
+        new ArmorItem(ButcheryRemnantArmor.DRAGON, ArmorType.LEGGINGS, props.fireResistant()));
+    public static final Item DRAGON_SCALE_ARMOR_BOOTS = register("dragon_scale_armor_boots", props ->
+        new ArmorItem(ButcheryRemnantArmor.DRAGON, ArmorType.BOOTS, props.fireResistant()));
+    public static final Item TURTLE_SHELL_ARMOR_CHESTPLATE = register("turtle_shell_armor_chestplate", props ->
+        new ArmorItem(ButcheryRemnantArmor.TURTLE, ArmorType.CHESTPLATE, props));
+    public static final Item TURTLE_SHELL_ARMOR_LEGGINGS = register("turtle_shell_armor_leggings", props ->
+        new ArmorItem(ButcheryRemnantArmor.TURTLE, ArmorType.LEGGINGS, props));
+    public static final Item TURTLE_SHELL_ARMOR_BOOTS = register("turtle_shell_armor_boots", props ->
+        new ArmorItem(ButcheryRemnantArmor.TURTLE, ArmorType.BOOTS, props));
+    public static final Item FUR_SUIT_HELMET = register("fur_suit_helmet", props ->
+        new ArmorItem(ButcheryRemnantArmor.FUR, ArmorType.HELMET, props));
+    public static final Item FUR_SUIT_CHESTPLATE = register("fur_suit_chestplate", props ->
+        new ArmorItem(ButcheryRemnantArmor.FUR, ArmorType.CHESTPLATE, props));
+    public static final Item FUR_SUIT_LEGGINGS = register("fur_suit_leggings", props ->
+        new ArmorItem(ButcheryRemnantArmor.FUR, ArmorType.LEGGINGS, props));
+    public static final Item FUR_SUIT_BOOTS = register("fur_suit_boots", props ->
+        new ArmorItem(ButcheryRemnantArmor.FUR, ArmorType.BOOTS, props));
+    public static final Item BUTCHERS_APRON_CHESTPLATE = register("butchers_apron_chestplate", props ->
+        new ArmorItem(ButcheryRemnantArmor.APRON, ArmorType.CHESTPLATE, props));
+    public static final Item BLOODY_BUTCHERS_APRON_CHESTPLATE = register("bloody_butchers_apron_chestplate", props ->
+        new ArmorItem(ButcheryRemnantArmor.BLOODY_APRON, ArmorType.CHESTPLATE, props));
+    public static final Item COOKED_INTESTINES = register("cooked_intestines", props ->
+        new RemnantFoodItem(props, 4, 0.3F, false, eater -> eater.addEffect(new MobEffectInstance(MobEffects.POISON, 60, 1, false, false))));
+    public static final Item COOKED_SHULKER_MEAT = register("cooked_shulker_meat", props ->
+        new RemnantFoodItem(props, 10, 0.3F, false, eater -> eater.addEffect(new MobEffectInstance(MobEffects.LEVITATION, 60, 1, false, false))));
+
+    public static final Item RAG = register("rag", props -> new net.mcreator.butchery.item.WetCleaningItem(props.stacksTo(1), 5));
+    public static final Item SPONGE = register("sponge", props -> new net.mcreator.butchery.item.WetCleaningItem(props, 10));
 
     public static void initialize() {
         // Calling this method loads the class and registers its items.
@@ -569,3 +658,6 @@ public final class ButcheryModItems {
         return Items.registerItem(ResourceKey.create(Registries.ITEM, id), factory);
     }
 }
+
+
+

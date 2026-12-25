@@ -69,13 +69,21 @@ public final class ButcheryModBlocks {
     }
 
     static <T extends Block> T register(String name, Function<BlockBehaviour.Properties, T> factory, int stackSize) {
+        return register(name, name, factory, stackSize);
+    }
+
+    static <T extends Block> T register(String name, String itemName, Function<BlockBehaviour.Properties, T> factory, int stackSize) {
         ResourceLocation id = ResourceLocation.fromNamespaceAndPath("butchery", name);
         BlockBehaviour.Properties properties = BlockBehaviour.Properties.of().setId(ResourceKey.create(Registries.BLOCK, id));
         T block = Registry.register(BuiltInRegistries.BLOCK, id, factory.apply(properties));
-        Items.registerBlock(block, new Item.Properties().stacksTo(stackSize));
+        var itemId = ResourceKey.create(Registries.ITEM, ResourceLocation.fromNamespaceAndPath("butchery", itemName));
+        Items.registerItem(itemId, props -> new net.minecraft.world.item.BlockItem(block, props),
+            new Item.Properties().stacksTo(stackSize).useBlockDescriptionPrefix());
         return block;
     }
 }
+
+
 
 
 

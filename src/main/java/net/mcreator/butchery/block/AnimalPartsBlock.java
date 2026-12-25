@@ -4,12 +4,18 @@ import java.util.function.Function;
 import net.mcreator.butchery.block.entity.BleedingCarcassBlockEntity;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
+import net.minecraft.core.HolderLookup;
 import net.minecraft.core.NonNullList;
+import net.minecraft.core.component.DataComponentMap;
+import net.minecraft.core.component.DataComponents;
+import net.minecraft.nbt.CompoundTag;
+import net.minecraft.nbt.NbtOps;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.util.RandomSource;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.AbstractContainerMenu;
 import net.minecraft.world.item.ItemStack;
+import net.minecraft.world.item.component.ResolvableProfile;
 import net.minecraft.world.item.context.BlockPlaceContext;
 import net.minecraft.world.level.BlockGetter;
 import net.minecraft.world.level.block.Block;
@@ -30,6 +36,8 @@ public class AnimalPartsBlock extends Block {
     public static final IntegerProperty RAW_STAGE = IntegerProperty.create("blockstate", 0, 1);
     public static final IntegerProperty DRAINED_STAGE = IntegerProperty.create("blockstate", 0, 9);
     public static final IntegerProperty ZOMBIE_HORSE_STAGE = IntegerProperty.create("blockstate", 0, 7);
+    public static final IntegerProperty PHANTOM_STAGE = IntegerProperty.create("blockstate", 0, 13);
+    public static final IntegerProperty FOUR_CUT_STAGE = IntegerProperty.create("blockstate", 0, 7);
     public static final IntegerProperty AXOLOTL_STAGE = IntegerProperty.create("blockstate", 0, 7);
     public static final IntegerProperty FROG_STAGE = IntegerProperty.create("blockstate", 0, 6);
     public static final IntegerProperty TURTLE_STAGE = IntegerProperty.create("blockstate", 0, 17);
@@ -52,7 +60,14 @@ public class AnimalPartsBlock extends Block {
     @Override public VoxelShape getShape(BlockState state, BlockGetter level, BlockPos pos, CollisionContext context) { return shape.apply(state); }
 
     public static final class Raw extends AnimalPartsBlock implements EntityBlock {
-        public Raw(Properties props, Function<BlockState, VoxelShape> shape) { super(props, shape); }
+        private final boolean animated;
+        public Raw(Properties props, Function<BlockState, VoxelShape> shape, boolean animated) {
+            super(props, shape);
+            this.animated = animated;
+        }
+        @Override protected net.minecraft.world.level.block.RenderShape getRenderShape(BlockState state) {
+            return animated ? net.minecraft.world.level.block.RenderShape.INVISIBLE : super.getRenderShape(state);
+        }
         @Override protected void createBlockStateDefinition(StateDefinition.Builder<Block, BlockState> builder) {
             super.createBlockStateDefinition(builder);
             builder.add(RAW_STAGE);
@@ -85,6 +100,16 @@ public class AnimalPartsBlock extends Block {
         @Override protected IntegerProperty drainedStage() { return ZOMBIE_HORSE_STAGE; }
     }
 
+    public static final class DrainedFourCuts extends Drained {
+        public DrainedFourCuts(Properties props, Function<BlockState, VoxelShape> shape) { super(props, shape); }
+        @Override protected IntegerProperty drainedStage() { return FOUR_CUT_STAGE; }
+    }
+
+    public static final class DrainedPhantom extends Drained {
+        public DrainedPhantom(Properties props, Function<BlockState, VoxelShape> shape) { super(props, shape); }
+        @Override protected IntegerProperty drainedStage() { return PHANTOM_STAGE; }
+    }
+
     public static final class DrainedAxolotl extends Drained {
         public DrainedAxolotl(Properties props, Function<BlockState, VoxelShape> shape) { super(props, shape); }
         @Override protected IntegerProperty drainedStage() { return AXOLOTL_STAGE; }
@@ -115,7 +140,31 @@ public class AnimalPartsBlock extends Block {
 
     public static final class CarcassData extends BleedingCarcassBlockEntity {
         private NonNullList<ItemStack> items = NonNullList.create();
+        private ResolvableProfile profile;
         public CarcassData(BlockEntityType<?> type, BlockPos pos, BlockState state) { super(type, pos, state); }
+        public ResolvableProfile profile() { return profile; }
+        public void setProfile(ResolvableProfile profile) {
+            this.profile = profile;
+            setChanged();
+        }
+        @Override protected void applyImplicitComponents(DataComponentInput input) {
+            super.applyImplicitComponents(input);
+            setProfile(input.get(DataComponents.PROFILE));
+        }
+        @Override protected void collectImplicitComponents(DataComponentMap.Builder components) {
+            super.collectImplicitComponents(components);
+            if (profile != null) components.set(DataComponents.PROFILE, profile);
+        }
+        @Override protected void loadAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+            super.loadAdditional(tag, registries);
+            profile = tag.contains("CarcassOwner") ? ResolvableProfile.CODEC.parse(NbtOps.INSTANCE, tag.get("CarcassOwner"))
+                .result().orElse(null) : null;
+        }
+        @Override protected void saveAdditional(CompoundTag tag, HolderLookup.Provider registries) {
+            super.saveAdditional(tag, registries);
+            if (profile != null) ResolvableProfile.CODEC.encodeStart(NbtOps.INSTANCE, profile)
+                .result().ifPresent(value -> tag.put("CarcassOwner", value));
+        }
         @Override public int getContainerSize() { return 0; }
         @Override protected NonNullList<ItemStack> getItems() { return items; }
         @Override protected void setItems(NonNullList<ItemStack> stacks) { items = stacks; }

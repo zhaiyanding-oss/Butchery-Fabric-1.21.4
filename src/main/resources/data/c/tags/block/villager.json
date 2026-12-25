@@ -1,0 +1,53 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butchery:vindicator_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:evoker_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_evoker_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:villager_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_vindicator_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_zombie_villager",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_witch_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:pillager_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_villager",
+      "required": false
+    },
+    {
+      "id": "butchery:witch_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:zombie_villager_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_pillager_corpse",
+      "required": false
+    }
+  ]
+}

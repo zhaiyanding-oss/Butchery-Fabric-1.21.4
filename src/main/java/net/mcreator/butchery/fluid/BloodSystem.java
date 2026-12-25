@@ -1,5 +1,6 @@
 package net.mcreator.butchery.fluid;
 
+import net.mcreator.butchery.config.ButcheryConfig;
 import net.fabricmc.fabric.api.object.builder.v1.block.entity.FabricBlockEntityTypeBuilder;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidStorage;
 import net.fabricmc.fabric.api.transfer.v1.fluid.FluidVariant;
@@ -56,12 +57,16 @@ public final class BloodSystem {
     }
 
     public static void collect(ServerLevel level, BlockPos carcass, int maxDepth, boolean infected) {
+        collect(level, carcass, maxDepth, infected, 50);
+    }
+
+    public static void collect(ServerLevel level, BlockPos carcass, int maxDepth, boolean infected, int millibuckets) {
         for (int depth = 1; depth <= maxDepth; depth++) {
             BlockPos pos = carcass.below(depth);
             if (level.getBlockEntity(pos) instanceof BloodgrateBlockEntity grate
                 && level.getBlockState(pos).getValue(BloodgrateBlock.BLOCKSTATE) == 0) {
                 try (Transaction transaction = Transaction.openOuter()) {
-                    grate.tank().insert(FluidVariant.of(infected ? INFECTED_STILL : STILL), 50 * DROPLETS_PER_MILLIBUCKET, transaction);
+                    grate.tank().insert(FluidVariant.of(infected ? INFECTED_STILL : STILL), millibuckets * DROPLETS_PER_MILLIBUCKET, transaction);
                     transaction.commit();
                 }
                 return;
@@ -70,6 +75,7 @@ public final class BloodSystem {
     }
 
     public static void placePuddle(ServerLevel level, BlockPos carcass) {
+        if (!ButcheryConfig.enabled("blood_puddle", true)) return;
         var puddle = net.mcreator.butchery.init.ButcheryModBlocks.BLOOD_PUDDLE;
         for (int depth = 1; depth <= 16; depth++) {
             if (level.getBlockState(carcass.below(depth)).is(GRATE)) return;

@@ -1,0 +1,11 @@
+{
+  "values": [
+    "butchery:evoker_robes_chestplate",
+    "butchery:pillager_armor_chestplate",
+    "butchery:vindicatorarmor_chestplate",
+    "butchery:piglin_brute_armor_chestplate",
+    "butchery:witches_clothes_chestplate",
+    "butchery:stray_necklace_chestplate"
+  ],
+  "replace": false
+}

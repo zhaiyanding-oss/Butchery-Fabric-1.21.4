@@ -2,8 +2,9 @@
   "required": true,
   "package": "net.mcreator.butchery.mixin",
   "compatibilityLevel": "JAVA_21",
-  "mixins": ["RepairItemRecipeMixin", "GrindstoneMenuMixin", "LivestockLootMixin", "AcidBrewingMixin"],
+  "mixins": ["RepairItemRecipeMixin", "GrindstoneMenuMixin", "LivestockLootMixin", "AcidBrewingMixin", "IllagerDisguiseMixin", "MobDisguiseTargetMixin", "EnderDragonCarcassMixin"],
   "injectors": { "defaultRequire": 1 }
 }
+
 
 

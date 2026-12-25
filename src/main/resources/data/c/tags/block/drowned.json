@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butchery:drained_drowned_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drowned_corpse",
+      "required": false
+    }
+  ]
+}

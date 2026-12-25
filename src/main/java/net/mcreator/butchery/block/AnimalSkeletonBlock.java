@@ -21,6 +21,30 @@ public class AnimalSkeletonBlock extends AnimalPartsBlock {
         builder.add(stage());
     }
 
+
+    public static class Corpse extends AnimalSkeletonBlock {
+        private final String family;
+
+        public Corpse(Properties properties, Function<BlockState, VoxelShape> shape, String family) {
+            super(properties, shape);
+            this.family = family;
+        }
+
+        @Override IntegerProperty stage() { return FOUR_CUT_STAGE; }
+
+        String family() { return family; }
+        boolean hasClothing() { return false; }
+
+        public static final class Stray extends Corpse {
+            public Stray(Properties properties, Function<BlockState, VoxelShape> shape) {
+                super(properties, shape, "stray");
+            }
+
+            @Override IntegerProperty stage() { return DRAINED_STAGE; }
+            @Override boolean hasClothing() { return true; }
+        }
+    }
+
     public static final class Horse extends AnimalSkeletonBlock {
         public Horse(Properties properties, Function<BlockState, VoxelShape> shape) { super(properties, shape); }
         @Override IntegerProperty stage() { return HORSE_STAGE; }

@@ -56,20 +56,35 @@ public final class AcidProcessing {
                 return InteractionResult.SUCCESS;
             }
             if (hand != InteractionHand.MAIN_HAND) return InteractionResult.PASS;
-            if (state.is(ButcheryAcid.HORSE) && LivestockButchering.isCleaver(stack)) {
+            AnimalSkeletonBlock.Corpse corpse = state.getBlock() instanceof AnimalSkeletonBlock.Corpse skeletal ? skeletal : null;
+            if (corpse != null && corpse.hasClothing() && (stage(state) == 2 || stage(state) == 6)) {
+                if (!LivestockButchering.isSkinningKnife(stack)) return InteractionResult.PASS;
                 if (level instanceof ServerLevel server) {
-                    int stage = state.getValue(AnimalSkeletonBlock.HORSE_STAGE);
-                    String loot = switch (stage) {
-                        case 0, 1 -> "skeleton_horse_head_drop";
-                        case 2, 5 -> "skeleton_horse_cut_1_drop";
-                        case 3, 6 -> "skeleton_horse_cut_2_drop";
-                        default -> "skeleton_horse_cut_3_drop";
-                    };
-                    if (stage == 4 || stage == 7) {
-                        server.removeBlock(pos, false);
-                        if (stage == 4) LivestockButchering.releaseRope(server, pos);
+                    server.setBlockAndUpdate(pos, state.setValue(corpse.stage(), stage(state) + 1));
+                    stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
+                    LivestockButchering.drop(server, pos, "stray_armor_drop");
+                    server.playSound(null, pos, SoundEvents.BONE_BLOCK_HIT, SoundSource.BLOCKS);
+                }
+                return InteractionResult.SUCCESS;
+            }
+            if ((corpse != null || state.is(ButcheryAcid.HORSE)) && LivestockButchering.isCleaver(stack)) {
+                if (level instanceof ServerLevel server) {
+                    int stage = stage(state);
+                    String family = corpse == null ? "skeleton_horse" : corpse.family();
+                    int lastHanging = corpse != null && corpse.hasClothing() ? 5 : 4;
+                    int lastGround = lastHanging == 5 ? 9 : 7;
+                    String loot;
+                    if (stage <= 1) {
+                        loot = family + "_head_drop";
                     } else {
-                        server.setBlockAndUpdate(pos, state.setValue(AnimalSkeletonBlock.HORSE_STAGE, stage == 0 ? 5 : stage + 1));
+                        int cut = stage <= lastHanging ? stage - lastHanging + 3 : stage - lastGround + 3;
+                        loot = family + "_cut_" + cut + "_drop";
+                    }
+                    if (stage == lastHanging || stage == lastGround) {
+                        if (server.removeBlock(pos, false) && stage == lastHanging) LivestockButchering.releaseRope(server, pos);
+                    } else {
+                        IntegerProperty property = corpse == null ? AnimalSkeletonBlock.HORSE_STAGE : corpse.stage();
+                        server.setBlockAndUpdate(pos, state.setValue(property, stage == 0 ? lastHanging + 1 : stage + 1));
                     }
                     server.playSound(null, pos, SoundEvents.BONE_BLOCK_BREAK, SoundSource.BLOCKS);
                     stack.hurtAndBreak(1, player, EquipmentSlot.MAINHAND);
@@ -97,10 +112,13 @@ public final class AcidProcessing {
             return InteractionResult.SUCCESS;
         });
         PlayerBlockBreakEvents.AFTER.register((level, player, pos, state, entity) -> {
-            if (state.getBlock() instanceof AnimalSkeletonBlock && stage(state) >= 1
-                    && (!state.is(ButcheryAcid.HORSE) || stage(state) <= 4)) LivestockButchering.releaseRope(level, pos);
-            if (state.is(ButcheryAcid.HORSE) && stage(state) <= 1 && !player.isCreative()) {
-                Block.popResource(level, pos, new ItemStack(ButcheryAcid.HORSE));
+            if (!(state.getBlock() instanceof AnimalSkeletonBlock)) return;
+            int stage = stage(state);
+            int lastHanging = state.getBlock() instanceof AnimalSkeletonBlock.Corpse corpse && corpse.hasClothing() ? 5 : 4;
+            if (stage >= 1 && stage <= lastHanging) LivestockButchering.releaseRope(level, pos);
+            if ((state.is(ButcheryAcid.HORSE) || state.getBlock() instanceof AnimalSkeletonBlock.Corpse)
+                    && stage <= 1 && !player.isCreative()) {
+                Block.popResource(level, pos, new ItemStack(state.getBlock()));
             }
         });
     }

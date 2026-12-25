@@ -1,0 +1,29 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butchery:piglin_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_piglin_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:piglin_brute_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_piglin_brute_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:zombified_piglin_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_zombified_piglin_corpse",
+      "required": false
+    }
+  ]
+}

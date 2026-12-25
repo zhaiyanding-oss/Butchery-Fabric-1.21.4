@@ -1,5 +1,6 @@
 package net.mcreator.butchery.init;
 
+import net.mcreator.butchery.config.ButcheryConfig;
 import java.util.LinkedHashMap;
 import java.util.Map;
 import java.util.function.Function;
@@ -58,6 +59,12 @@ public final class ButcheryAcid {
         register("polarbear", "polarbear_skeleton", WildlifeShapes::polarbear_skeleton);
         register("wolf", "wolf_skeleton", WildlifeShapes::wolf_skeleton);
         tags("horse", HORSE);
+        tags("villager", ButcherySkeletons.HUMAN);
+        tags("piglin", ButcherySkeletons.PIGLIN);
+        tags("phantom", ButcherySkeletons.PHANTOM);
+        tags("zombie", ButcherySkeletons.SKELETON_CORPSE);
+        tags("husk", ButcherySkeletons.SKELETON_CORPSE);
+        tags("drowned", ButcherySkeletons.SKELETON_CORPSE);
         register("bat", "bat_skeleton", WildlifeShapes::bat_skeleton);
         register("axolotl", "axolotl_skeleton", AmphibiousShapes::axolotlSkeleton);
         register("cat", "cat_skeleton", CompanionShapes::catSkeleton);
@@ -67,8 +74,12 @@ public final class ButcheryAcid {
         var mount = ButcheryModBlocks.register("skeleton_horse_head_mount", props ->
             new AnimalPartsBlock(props.sound(SoundType.WOOD), WildlifeShapes::skeleton_horse_head_mount), 64);
         ButcheryWildlife.registerMount(head.asItem(), mount.asItem());
-        BiomeModifications.addFeature(BiomeSelectors.all(), GenerationStep.Decoration.UNDERGROUND_ORES,
-            ResourceKey.create(Registries.PLACED_FEATURE, id("butchery", "sulfuroregeneration")));
+        if (ButcheryConfig.sulfurOreEnabled()) {
+            BiomeModifications.addFeature(BiomeSelectors.all(), GenerationStep.Decoration.UNDERGROUND_ORES,
+                ResourceKey.create(Registries.PLACED_FEATURE, id("butchery", "sulfuroregeneration")));
+            BiomeModifications.addFeature(BiomeSelectors.all(), GenerationStep.Decoration.UNDERGROUND_ORES,
+                ResourceKey.create(Registries.PLACED_FEATURE, id("butchery", "deepslate_sulfur_ore")));
+        }
         net.mcreator.butchery.block.AcidProcessing.initialize();
     }
 
@@ -97,3 +108,5 @@ public final class ButcheryAcid {
         return ResourceLocation.fromNamespaceAndPath(namespace, path);
     }
 }
+
+

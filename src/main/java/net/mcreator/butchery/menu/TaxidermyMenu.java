@@ -2,6 +2,7 @@ package net.mcreator.butchery.menu;
 
 import net.mcreator.butchery.init.ButcheryTaxidermy;
 import net.mcreator.butchery.init.ButcheryWildlife;
+import net.mcreator.butchery.init.ButcheryWorkshop;
 import net.minecraft.world.Container;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.entity.player.Inventory;
@@ -35,6 +36,7 @@ public final class TaxidermyMenu extends AbstractContainerMenu {
                 if (server) {
                     for (int index = 0; index < 3; index++) inputs.removeItem(index, 1);
                     preview.setItem(0, result());
+                    net.mcreator.butchery.init.ButcheryProgress.award(player, "heads_up");
                 }
                 super.onTake(player, stack);
             }
@@ -44,9 +46,13 @@ public final class TaxidermyMenu extends AbstractContainerMenu {
     }
 
     private ItemStack result() {
-        var blank = ButcheryWildlife.needsLargeMount(inputs.getItem(1)) ? ButcheryTaxidermy.LARGE_BLANK : ButcheryTaxidermy.BLANK;
+        if (!inputs.getItem(0).is(Items.WHEAT)) return ItemStack.EMPTY;
+        var trimmed = ButcheryWorkshop.trimmedMount(inputs.getItem(1), inputs.getItem(2));
+        if (!trimmed.isEmpty()) return trimmed;
+        boolean large = ButcheryWildlife.needsLargeMount(inputs.getItem(1)) || ButcheryWorkshop.usesLargeBlank(inputs.getItem(1));
+        var blank = large ? ButcheryTaxidermy.LARGE_BLANK : ButcheryTaxidermy.BLANK;
         if (ButcheryWildlife.needsSmallMount(inputs.getItem(1))) blank = ButcheryTaxidermy.SMALL_BLANK;
-        return inputs.getItem(0).is(Items.WHEAT) && inputs.getItem(2).is(blank.asItem())
+        return inputs.getItem(2).is(blank.asItem())
             ? ButcheryWildlife.mountFor(inputs.getItem(1)) : ItemStack.EMPTY;
     }
 
@@ -66,7 +72,7 @@ public final class TaxidermyMenu extends AbstractContainerMenu {
             if (!moveItemStackTo(stack, 4, slots.size(), true)) return ItemStack.EMPTY;
         } else {
             boolean blank = stack.is(ButcheryTaxidermy.BLANK.asItem()) || stack.is(ButcheryTaxidermy.LARGE_BLANK.asItem())
-                || stack.is(ButcheryTaxidermy.SMALL_BLANK.asItem());
+                || stack.is(ButcheryTaxidermy.SMALL_BLANK.asItem()) || ButcheryWorkshop.isTrimmedBlank(stack);
             int target = stack.is(Items.WHEAT) ? 0 : blank ? 2 : 1;
             if (!moveItemStackTo(stack, target, target + 1, false)) return ItemStack.EMPTY;
         }

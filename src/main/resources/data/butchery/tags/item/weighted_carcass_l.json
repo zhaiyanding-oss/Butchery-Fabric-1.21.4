@@ -1,0 +1,161 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butchery:drained_fox_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:ocelot_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_creeper_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:shulker_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:snow_fox_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:green_frog_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:guardian_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:medium_slime_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:glow_squid_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:pig_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:squid_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_goat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:turtle_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_pig_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:cave_spider_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:goat_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_chicken_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:spider_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_ocelot_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:skeleton_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_sheep_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:fox_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_orange_frog_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_wolf_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:medium_magma_cube_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:gray_frog_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:chicken_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_guardian_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:creeper_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_gray_frog_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:orange_frog_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:sheep_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:wolf_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_dolphin_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_snowfox_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_green_frog_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:cod_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:dolphin_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_turtle_carcass",
+      "required": false
+    }
+  ]
+}

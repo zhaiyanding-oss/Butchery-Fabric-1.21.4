@@ -86,6 +86,12 @@ public final class ButcheryWildlife {
         ButcheryAmphibious.initialize();
         ButcheryCompanions.initialize();
         ButcheryHostiles.initialize();
+        ButcheryUndead.initialize();
+        ButcheryHumanoids.initialize();
+        ButcherySkeletons.initialize();
+        ButcheryWildHostiles.initialize();
+        ButcheryEnderman.initialize();
+        ButcheryRemainingCreatures.initialize();
         drainedType = Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.parse("butchery:wildlife_drained_carcass"),
             FabricBlockEntityTypeBuilder.create((pos, state) -> new AnimalPartsBlock.CarcassData(drainedType(), pos, state),
                 DRAINED.toArray(Block[]::new)).build());
@@ -111,9 +117,16 @@ public final class ButcheryWildlife {
 
     static Parts registerCarcasses(String rawId, String drainedId, Function<BlockState, VoxelShape> rawShape,
             Function<BlockBehaviour.Properties, AnimalPartsBlock.Drained> drainedFactory) {
-        var raw = ButcheryModBlocks.register(rawId, properties -> new AnimalPartsBlock.Raw(
-            properties.sound(SoundType.HONEY_BLOCK).strength(1, 10), rawShape), 8);
-        var drained = registerDrained(drainedId, drainedFactory);
+        return registerCarcasses(rawId, rawId, drainedId, drainedId, rawShape, drainedFactory);
+    }
+
+    static Parts registerCarcasses(String rawId, String rawItem, String drainedId, String drainedItem,
+            Function<BlockState, VoxelShape> rawShape, Function<BlockBehaviour.Properties, AnimalPartsBlock.Drained> drainedFactory) {
+        var raw = ButcheryModBlocks.register(rawId, rawItem, properties -> new AnimalPartsBlock.Raw(
+            properties.sound(SoundType.HONEY_BLOCK).strength(1, 10), rawShape, rawId.equals("sniffer_carcass_block")), 8);
+        var drained = ButcheryModBlocks.register(drainedId, drainedItem,
+            properties -> drainedFactory.apply(properties.sound(SoundType.HONEY_BLOCK).strength(1, 10)), 8);
+        DRAINED.add(drained);
         TYPES.put(raw, Registry.register(BuiltInRegistries.BLOCK_ENTITY_TYPE, ResourceLocation.fromNamespaceAndPath("butchery", rawId),
             FabricBlockEntityTypeBuilder.create((pos, state) -> new AnimalPartsBlock.CarcassData(carcassType(raw), pos, state), raw).build()));
         return new Parts(raw, drained);
@@ -127,13 +140,14 @@ public final class ButcheryWildlife {
         return drained;
     }
 
-    static void registerHead(String headId, String mountId, Function<BlockState, VoxelShape> headShape,
+    static Block registerHead(String headId, String mountId, Function<BlockState, VoxelShape> headShape,
             Function<BlockState, VoxelShape> mountShape) {
         var head = ButcheryModBlocks.register(headId, properties -> new AnimalPartsBlock(
             properties.sound(SoundType.HONEY_BLOCK).strength(1, 10), headShape), 64);
         var mount = ButcheryModBlocks.register(mountId, properties -> new AnimalPartsBlock(
             properties.sound(SoundType.WOOD).strength(1, 10), mountShape), 64);
         MOUNTS.put(head.asItem(), mount.asItem());
+        return head;
     }
 
     public static BlockEntityType<AnimalPartsBlock.CarcassData> carcassType(Block block) {
@@ -155,7 +169,11 @@ public final class ButcheryWildlife {
 
     public static boolean needsLargeMount(ItemStack head) {
         var path = BuiltInRegistries.ITEM.getKey(head.getItem()).getPath();
-        return path.equals("panda_head") || path.equals("hoglin_head") || path.equals("zoglin_head");
+        return switch (path) {
+            case "panda_head", "hoglin_head", "zoglin_head", "ravager_head",
+                "iron_golem_head", "repaired_iron_golem_head" -> true;
+            default -> false;
+        };
     }
 
     public static boolean needsSmallMount(ItemStack head) {
@@ -167,3 +185,5 @@ public final class ButcheryWildlife {
         };
     }
 }
+
+

@@ -2,8 +2,7 @@
   "schemaVersion": 1,
   "id": "butchery",
   "version": "${version}",
-  "name": "Butchery 4.9 Fabric Development Build",
-  "authors": ["Jmods"],
+  "name": "Butchery 4.9 Fabric",
   "license": "All Rights Reserved",
   "environment": "*",
   "entrypoints": {
@@ -14,7 +13,7 @@
   "depends": {
     "fabricloader": ">=0.19.3",
     "minecraft": "1.21.4",
-    "fabric-api": "*",
+    "fabric-api": ">=0.119.4",
     "java": ">=21"
   }
 }

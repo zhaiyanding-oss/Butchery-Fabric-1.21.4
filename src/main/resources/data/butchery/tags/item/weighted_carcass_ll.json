@@ -1,0 +1,293 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butchery:villager_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:regular_black_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:pillager_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:regular_brown_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:strider_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_zombified_piglin_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:creamy_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:vindicator_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:red_mooshroom_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_piglin_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_drowned_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_zombie_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_regular_dark_brown_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:donkey_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:zombie_villager_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_husk_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_creamy_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_donkey_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:mule_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:iron_golem",
+      "required": false
+    },
+    {
+      "id": "butchery:camel_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:brown_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_witch_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:polar_bear_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:husk_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:zombified_piglin_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_camel_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_zombie_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:regular_dark_brown_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_evoker_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:zombie_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_regular_black_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:regular_gray_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_white_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_zoglin_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:brown_mooshroom_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_brown_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_gray_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:regular_creamy_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:enderman_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_cow_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:gray_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:evoker_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:piglin_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_regular_creamy_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_piglin_brute_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_brown_mooshroom_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:hoglin_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:panda_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_regular_brown_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:cow_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:piglin_brute_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_vindicator_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_panda_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:white_llama_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:witch_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:zombie_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_mule_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:zoglin_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_polar_bear_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_enderman_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_hoglin_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_red_mooshroom_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drowned_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:regular_chestnut_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_white_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:stray_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:regular_white_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:wither_skeleton_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_pillager_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_gray_horse_carcass",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_regular_chestnut_horse_carcass",
+      "required": false
+    }
+  ]
+}

@@ -1,0 +1,13 @@
+{
+  "replace": false,
+  "values": [
+    {
+      "id": "butchery:husk_corpse",
+      "required": false
+    },
+    {
+      "id": "butchery:drained_husk_corpse",
+      "required": false
+    }
+  ]
+}

@@ -34,7 +34,35 @@ loom {
     }
 }
 
+def runtimeAssets = file('src/main/resources/assets/butchery')
+def referenceAssets = file('reference-resources/assets/butchery')
+
 processResources {
+    Set<String> legacyItemModels = []
+    doFirst {
+        // Follow models reached by the runtime resources before copying legacy item models.
+        def roots = fileTree(runtimeAssets) {
+            include 'items/**/*.json', 'blockstates/**/*.json', 'models/**/*.json'
+        }.files
+        def pending = new ArrayDeque<File>(roots)
+        def visited = new HashSet<String>()
+        def modelReference = ~/"(?:parent|model|base)"\s*:\s*"butchery:([^"]+)"/
+        legacyItemModels.clear()
+        while (!pending.isEmpty()) {
+            def json = pending.removeFirst()
+            (json.getText('UTF-8') =~ modelReference).each { match, id ->
+                if (visited.add(id)) {
+                    String relativePath = 'models/' + id + '.json'
+                    def runtimeModel = new File(runtimeAssets, relativePath)
+                    def legacyModel = new File(referenceAssets, relativePath)
+                    if (!runtimeModel.isFile() && id.startsWith('item/') && legacyModel.isFile()) {
+                        legacyItemModels.add('assets/butchery/' + relativePath)
+                        pending.addLast(legacyModel)
+                    }
+                }
+            }
+        }
+    }
     from('reference-resources') {
         include 'assets/butchery/sounds.json'
         include 'assets/butchery/sounds/**'
@@ -42,8 +70,30 @@ processResources {
         include 'assets/butchery/textures/**'
         include 'assets/butchery/models/item/**'
         include 'assets/butchery/lang/en_us.json'
+        eachFile { details ->
+            if (details.path.startsWith('assets/butchery/models/item/') && !legacyItemModels.contains(details.path)) {
+                details.exclude()
+            }
+        }
+        includeEmptyDirs = false
         filesMatching('assets/butchery/lang/en_us.json') {
-            filter { line -> line == '{' ? '{' + System.lineSeparator() + '  "item_group.butchery.butchery": "Butchery",' : line }
+            filter { line ->
+                if (line.contains('"item_group.butchery.butchery_food"')) {
+                    return '  "item_group.butchery.butchery_food": "Butchery: Meat & Ingredients",'
+                }
+                if (line != '{') return line
+                [
+                    '{',
+                    '  "item_group.butchery.butchery_tools": "Butchery: Tools & Equipment",',
+                    '  "item_group.butchery.butchery_carcasses": "Butchery: Carcasses & Skeletons",',
+                    '  "item_group.butchery.butchery_decorations": "Butchery: Taxidermy & Decorations",',
+                    '  "item_group.butchery.butchery_materials": "Butchery: Materials & Byproducts",',
+                    '  "block.butchery.sniffer_carcass": "Sniffer Carcass",',
+                    '  "block.butchery.drained_sniffer_carcass": "Drained Sniffer Carcass",',
+                    '  "block.butchery.ravager_carcass": "Ravager Carcass",',
+                    '  "key.butchery.mask_sound": "Imitate Illager Sound",'
+                ].join(System.lineSeparator())
+            }
         }
     }
 }

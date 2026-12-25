@@ -1,5 +1,6 @@
 package net.mcreator.butchery;
 
+import net.mcreator.butchery.config.ButcheryConfig;
 import net.fabricmc.api.ModInitializer;
 import net.fabricmc.fabric.api.particle.v1.FabricParticleTypes;
 import net.mcreator.butchery.init.ButcheryModItems;
@@ -22,8 +23,12 @@ public final class ButcheryFabric implements ModInitializer {
 
     @Override
     public void onInitialize() {
+        ButcheryConfig.initialize();
+        net.mcreator.butchery.network.MaskSoundRequest.initialize();
+        net.mcreator.butchery.config.CarcassWeight.initialize();
         net.mcreator.butchery.compat.FarmersDelightCompat.initialize();
         ButcheryModItems.initialize();
+        net.mcreator.butchery.init.ButcheryRemnantEffects.initialize();
         net.mcreator.butchery.init.ButcheryModBlocks.initialize();
         net.mcreator.butchery.init.ButcheryModBlockEntities.initialize();
         net.mcreator.butchery.fluid.BloodSystem.initialize();
@@ -35,6 +40,9 @@ public final class ButcheryFabric implements ModInitializer {
         net.mcreator.butchery.init.ButcheryFish.initialize();
         net.mcreator.butchery.init.ButcheryTaxidermy.initialize();
         net.mcreator.butchery.init.ButcheryAcid.initialize();
+        net.mcreator.butchery.init.ButcheryWorkshop.initialize();
+        net.mcreator.butchery.init.ButcheryTurtleBoat.initialize();
+        net.mcreator.butchery.init.ButcheryVillagerTrades.initialize();
         ButcheryModTabs.initialize();
         net.mcreator.butchery.block.LivestockButchering.initialize();
         for (String path : new String[] {
@@ -51,6 +59,9 @@ public final class ButcheryFabric implements ModInitializer {
             ResourceLocation.fromNamespaceAndPath(MOD_ID, path), FabricParticleTypes.simple(false));
     }
 }
+
+
+
 
 
 
